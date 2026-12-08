@@ -97,6 +97,12 @@ del repositorio mediante `.gitignore`.
 
 Se proporciona `.env.example` como plantilla de configuración.
 
+## Equipo
+
+- Jhonatan Javier Zambrano Zambrano — Jenkins, pipeline, GitHub Actions y documentación.
+- Edwin Navas — Aplicación, base de datos, Docker Compose y CircleCI.
+- Andrés Felipe — Pruebas de integración, CHANGELOG y consolidación de evidencias.
+
 ## Autoría
 
 Proyecto académico - Énfasis Profesional I
