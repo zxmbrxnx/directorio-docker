@@ -58,7 +58,7 @@ jobs:
           name: Publicar las imagenes en GHCR
           command: |
             echo "$GHCR_PAT" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
-            OWNER=$(echo "$CIRCLE_PROJECT_USERNAME" | tr '[:upper:]' '[:lower:]')
+            OWNER=$(echo "$GHCR_USER" | tr '[:upper:]' '[:lower:]')
             REPO=$(echo "$CIRCLE_PROJECT_REPONAME" | tr '[:upper:]' '[:lower:]')
             docker tag directorio-app:${IMAGE_TAG} ghcr.io/${OWNER}/${REPO}/app:${IMAGE_TAG}
             docker tag directorio-mysql:${IMAGE_TAG} ghcr.io/${OWNER}/${REPO}/mysql:${IMAGE_TAG}
