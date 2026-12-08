@@ -83,6 +83,11 @@ El proyecto se integra con tres herramientas de integración continua:
 Las imágenes se etiquetan por número de build mediante la variable
 `IMAGE_TAG`.
 
+## Estado
+
+Versión final del proyecto (v3.0.0) con integración continua en Jenkins,
+GitHub Actions y CircleCI.
+
 ## Seguridad
 
 Las credenciales se almacenan en `.env`, archivo excluido
