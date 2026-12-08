@@ -70,6 +70,35 @@ app.get('/personas/:telefono', async (req, res) => {
   }
 });
 
+app.get('/info', (req, res) => {
+  res.json({
+    servicio: 'directorio-docker',
+    nodeVersion: process.version,
+    uptimeSegundos: Math.round(process.uptime()),
+    fecha: new Date().toISOString()
+  });
+});
+
+app.get('/personas', async (req, res) => {
+  const { ciudad } = req.query;
+
+  try {
+    const [filas] = ciudad
+      ? await pool.execute('SELECT * FROM personas WHERE ciudad = ?', [ciudad])
+      : await pool.execute('SELECT * FROM personas');
+
+    res.json({
+      total: filas.length,
+      personas: filas
+    });
+  } catch (error) {
+    console.error(error.message);
+    res.status(500).json({
+      error: 'No se pudo listar las personas'
+    });
+  }
+});
+
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, '0.0.0.0', () => {
