@@ -88,6 +88,8 @@ Las imágenes se etiquetan por número de build mediante la variable
 Versión final del proyecto (v3.0.0) con integración continua en Jenkins,
 GitHub Actions y CircleCI.
 
+Repositorio: https://github.com/zxmbrxnx/directorio-docker
+
 ## Seguridad
 
 Las credenciales se almacenan en `.env`, archivo excluido
